@@ -1,26 +1,6 @@
 @extends('Frontend.home.master')
 @section('content')
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Estate</title>
-
-    <!-- libraries CSS -->
-    <link rel="stylesheet" href="assets/icon/flaticon_real_estate.css">
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/vendor/splide/splide.min.css">
-    <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/vendor/slim-select/slimselect.css">
-    <link rel="stylesheet" href="assets/vendor/animate-wow/animate.min.css">
-
-    <!-- custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-
 <body>
     <div class="preloader" id="preloader">
         <div class="loader"></div>
@@ -55,7 +35,7 @@
                         <!-- single project -->
                         <div class="swiper-slide">
                             <div class="ul-project">
-                                <div class="ul-project-img"><img src="{{ asset('assets/img/project-3.jpg') }}" alt="Project Image"></div>
+                                <div class="ul-project-img"><img src="assets/img/project-3.jpg" alt="Project Image"></div>
                                 <div class="ul-project-txt">
                                     <span class="ul-project-tag">Popular</span>
                                     <div class="top">
@@ -322,123 +302,6 @@
             </div>
         </section>
         <!-- BANNER SECTION END -->
-
-
-        <!-- CITIES SECTION START -->
-        <section class="ul-cities ul-section-spacing">
-            <div class="ul-container wow animate__fadeInUp">
-                <!-- section heading -->
-                <div class="ul-section-heading">
-                    <div class="left">
-                        <h2 class="ul-section-title">Find Properties in These Cities</h2>
-                        <p class="ul-section-descr">There are many variations of passages of Lorem Ipsum available,</p>
-                    </div>
-                    <div class="right">
-                        <a href="projects.html" class="ul-btn">See All Properties</a>
-                    </div>
-                </div>
-
-                <!-- cities -->
-                <div class="row row-cols-xl-4 row-cols-md-3 row-cols-2 row-cols-xxs-1 g-4 mx-auto">
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="{{ asset('assets/img/city-1.jpg') }}" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">New York</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="{{ asset('assets/img/city-2.jpg') }}" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Los Angeles</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="{{ asset('assets/img/city-3.jpg') }}" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Chicago</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="assets/img/city-4.jpg" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Houston</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="assets/img/city-5.jpg" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">San Diego</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="assets/img/city-6.jpg" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Columbus</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="assets/img/city-7.jpg" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Columbus</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- single city -->
-                    <div class="col">
-                        <div class="ul-city">
-                            <div class="img"><a href="projects.html"><img src="assets/img/city-8.jpg" alt="City Image"></a></div>
-                            <div class="txt">
-                                <h3 class="ul-city-title"><a href="projects.html">Las Vegas</a></h3>
-                                <span class="ul-city-count">15 Properties</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- vector -->
-            <div class="ul-cities-vectors">
-                <img src="assets/img/cities-vector-1.svg" alt="vector" class="vector-1 wow animate__fadeInLeft">
-                <img src="assets/img/cities-vector-2.svg" alt="vector" class="vector-2 wow animate__fadeInUp">
-            </div>
-        </section>
-        <!-- CITIES SECTION END -->
-
-
         <!-- WHY CHOOSE US SECTION START -->
         <section class="ul-why-choose-us ul-section-spacing wow animate__fadeInUp">
             <div class="ul-container">
@@ -496,46 +359,9 @@
         <!-- WHY CHOOSE US SECTION END -->
 
 
-        <!-- PROPERTY FILTER SEARCH SECTION START -->
-        <section class="ul-property-filter-search ul-section-spacing pt-0">
-            <div class="ul-property-filter-search-container">
-                <h3 class="ul-property-filter-search-title text-center wow animate__fadeInUp">Search Your Property</h3>
-                <form action="#" class="ul-property-filter-search-form wow animate__fadeInUp">
-                    <div class="form-group">
-                        <label for="filter-location">Location</label>
-                        <select name="location" id="filter-location">
-                            <option value="los-angeles">Los Angeles</option>
-                            <option value="new-york">New York</option>
-                            <option value="san-francisco">San Francisco</option>
-                            <option value="san-diego">San Diego</option>
-                            <option value="san-jose">San Jose</option>
-                            <option value="san-bernardino">San Bernardino</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="filter-property-type">Property Type</label>
-                        <select name="property-type" id="filter-property-type">
-                            <option value="apartment">Apartment</option>
-                            <option value="office">Office</option>
-                            <option value="villa">Villa</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="filter-price">Price</label>
-                        <select name="price" id="filter-price">
-                            <option value="200-500">$200 - $500</option>
-                            <option value="500-1000">$500 - $1000</option>
-                            <option value="1000-1500">$1000 - $1500</option>
-                        </select>
-                    </div>
+     
 
-                    <button type="submit"><span class="icon"><i class="flaticon-search"></i></span> Search</button>
-                </form>
-            </div>
-        </section>
-        <!-- PROPERTY FILTER SEARCH SECTION END -->
-
-
+        @if(false)
         <!-- FEATURED PROPERTIES SECTION START -->
         <section class="ul-featured-properties ul-section-spacing">
             <!-- section title slider -->
@@ -776,6 +602,9 @@
             </div>
         </section>
         <!-- FEATURED PROPERTIES SECTION END -->
+        @endif
+
+  
 
 
         <!-- FACILITY SECTION START -->
@@ -843,6 +672,7 @@
         <!-- FACILITY SECTION END -->
 
 
+        @if(false)
         <!-- PROPERTIES SECTION START -->
         <section class="ul-properties ul-section-spacing">
             <div class="ul-container">
@@ -1585,6 +1415,108 @@
             </div>
         </section>
         <!-- PROPERTIES SECTION END -->
+        @endif
+
+        <!-- PROPERTIES SECTION START -->
+        <section class="ul-properties ul-section-spacing">
+            <div class="ul-container">
+                <div class="ul-section-heading text-center justify-content-center wow animate__fadeInUp">
+                    <div>
+                        <span class="ul-section-sub-title">Our Properties</span>
+                        <h2 class="ul-section-title">We Bring Dream Homes To Reality</h2>
+                    </div>
+                </div>
+
+                <div class="ul-properties-tab-navs wow animate__fadeInUp">
+                    <button class="tab-nav active" data-tab="tab-rent"><i class="flaticon-key"></i> Rent</button>
+                    <button class="tab-nav" data-tab="tab-buy"><i class="flaticon-buy"></i> Buy</button>
+                    <button class="tab-nav" data-tab="tab-sell"><i class="flaticon-house-2"></i> Sell</button>
+                </div>
+
+                @php
+                    $propertyTabs = [
+                        'tab-rent' => [
+                            'items' => $rentProperties ?? collect(),
+                            'priceSuffix' => '/Month',
+                            'empty' => 'No rent properties available right now.',
+                        ],
+                        'tab-buy' => [
+                            'items' => $buyProperties ?? collect(),
+                            'priceSuffix' => '',
+                            'empty' => 'No properties available for sale right now.',
+                        ],
+                        'tab-sell' => [
+                            'items' => $sellProperties ?? collect(),
+                            'priceSuffix' => '',
+                            'empty' => 'No other listings available right now.',
+                        ],
+                    ];
+                @endphp
+
+                <div class="tabs-wrapper wow animate__fadeInUp">
+                    @foreach($propertyTabs as $tabId => $tab)
+                        <div class="ul-tab {{ $loop->first ? 'active' : '' }}" id="{{ $tabId }}">
+                            <div class="row row-cols-md-3 row-cols-2 row-cols-xxs-1 ul-bs-row">
+                                @forelse($tab['items'] as $property)
+                                    <div class="col">
+                                        <div class="ul-project">
+                                            <div class="ul-project-img">
+                                                <img src="{{ asset($property->photo ?: 'assets/img/project-1.jpg') }}" alt="{{ $property->name }}">
+                                            </div>
+                                            <div class="ul-project-txt">
+                                                <span class="ul-project-tag">{{ $property->category ?: ($property->type ?: 'Property') }}</span>
+                                                <div class="top">
+                                                    <div class="left">
+                                                        <span class="ul-project-price">
+                                                            <span class="number">{{ $property->price ?: '$0' }}</span>{{ $tab['priceSuffix'] }}
+                                                        </span>
+                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-title">{{ $property->name }}</a>
+                                                        <p class="ul-project-location">
+                                                            {{ trim(($property->address ? $property->address . ', ' : '') . ($property->city ?: 'Location not provided')) }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="right">
+                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-add-to-favorites-btn" aria-label="View {{ $property->name }}">
+                                                            <i class="flaticon-house-2"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+
+                                                <div class="ul-project-infos ul-featured-property-infos">
+                                                    <div class="ul-project-info ul-featured-property-info">
+                                                        <span class="icon"><i class="flaticon-bed-color"></i></span>
+                                                        <span class="text">{{ $property->beds ?: 0 }} Beds</span>
+                                                    </div>
+                                                    <div class="ul-project-info ul-featured-property-info">
+                                                        <span class="icon"><i class="flaticon-bath"></i></span>
+                                                        <span class="text">{{ $property->baths ?: 0 }} Baths</span>
+                                                    </div>
+                                                    <div class="ul-project-info ul-featured-property-info">
+                                                        <span class="icon"><i class="flaticon-scale"></i></span>
+                                                        <span class="text">{{ $property->sqft ?: 0 }} m²</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="col-12">
+                                        <div class="text-center py-5">
+                                            <h4>{{ $tab['empty'] }}</h4>
+                                        </div>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="text-center wow animate__fadeInUp">
+                    <a href="{{ route('properties.index') }}" class="ul-btn ul-properties-btn">Browse More Properties</a>
+                </div>
+            </div>
+        </section>
+        <!-- PROPERTIES SECTION END -->
 
 
         <!-- STATS SECTION START -->
@@ -1734,144 +1666,8 @@
         </section>
         <!-- TESTIMONIAL SECTION END -->
 
-
-        <!-- BLOG SECTION START -->
-        <section class="ul-blogs ul-section-spacing">
-            <div class="ul-container wow animate__fadeInUp">
-                <!-- section heading -->
-                <div class="ul-section-heading">
-                    <div class="left">
-                        <span class="ul-section-sub-title">Latest News</span>
-                        <h2 class="ul-section-title">Our Latest News & Blog</h2>
-                    </div>
-
-                    <div class="right">
-                        <a href="blog.html" class="ul-btn ul-blogs-heading-btn">View All News</a>
-                    </div>
-                </div>
-
-
-                <div class="row row-cols-lg-2 row-cols-1 ul-bs-row">
-                    <!-- blog big -->
-                    <div class="col">
-                        <div class="ul-blog-wrapper">
-                            <div class="ul-blog">
-                                <div class="ul-blog-img"><img src="assets/img/blog-1.jpg" alt="Blog Image"></div>
-                                <div class="ul-blog-txt">
-                                    <div class="ul-blog-infos">
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-user"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">By Admin</span>
-                                        </div>
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-calendar"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">Jun 24, 2024</span>
-                                        </div>
-                                    </div>
-                                    <a href="blog-details.html" class="ul-blog-title">What to Look for When Buying a Pre-Owned Car Cars Which is Right for You</a>
-                                    <p class="ul-blog-excerpt">From luxury and economy cars and find out which best suits your lifestyle economy cars and find</p>
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-aro-left"></i></span></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- blog -->
-                    <div class="col">
-                        <div class="ul-blog-wrapper">
-                            <div class="ul-blog ul-blog-horizontal">
-                                <div class="ul-blog-img"><img src="assets/img/blog-2.jpg" alt="Blog Image"></div>
-                                <div class="ul-blog-txt">
-                                    <div class="ul-blog-infos">
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-user"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">By Admin</span>
-                                        </div>
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-calendar"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">Jun 24, 2024</span>
-                                        </div>
-                                    </div>
-                                    <a href="blog-details.html" class="ul-blog-title">What to Look for When Buying a</a>
-                                    <p class="ul-blog-excerpt">From luxury and economy cars and find out which best</p>
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-aro-left"></i></span></a>
-                                </div>
-                            </div>
-
-                            <div class="ul-blog ul-blog-horizontal">
-                                <div class="ul-blog-img"><img src="assets/img/blog-3.jpg" alt="Blog Image"></div>
-                                <div class="ul-blog-txt">
-                                    <div class="ul-blog-infos">
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-user"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">By Admin</span>
-                                        </div>
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-calendar"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">Jun 24, 2024</span>
-                                        </div>
-                                    </div>
-                                    <a href="blog-details.html" class="ul-blog-title">What to Look for When Buying a</a>
-                                    <p class="ul-blog-excerpt">From luxury and economy cars and find out which best</p>
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-aro-left"></i></span></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- BLOG SECTION END -->
-
-
-        <!-- PARTNERS AREA START -->
-        <div class="ul-partners-area">
-            <div class="ul-container wow animate__fadeInUp">
-                <span class="ul-partners-area-title">Trusted by The World's Best</span>
-
-                <div class="ul-partners-slider swiper">
-                    <div class="swiper-wrapper align-items-center">
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-1.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-2.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-3.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-4.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-5.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-6.png" alt="Parter Logo">
-                        </div>
-                        <!-- single slide -->
-                        <div class="swiper-slide">
-                            <img src="assets/img/partner-1.png" alt="Parter Logo">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- PARTNERS AREA END -->
-
-
+       
+         
         <!-- APP AD SECTION START -->
         <div class="ul-app-ad wow animate__fadeInUp">
             <div class="ul-app-ad-container">
@@ -1927,21 +1723,6 @@
     </main>
 
 
-    <!-- libraries JS -->
-    <script src="{{ asset('assets/vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/splide/splide.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/splide/splide-extension-auto-scroll.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/slim-select/slimselect.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/animate-wow/wow.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/splittype/index.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/mixitup/mixitup.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/fslightbox/fslightbox.js') }}"></script>
-
-    <!-- custom JS -->
-    <script src="{{ asset('assets/js/main.js') }}"></script>
-    <script src="{{ asset('assets/js/tab.js') }}"></script>
-    <!-- <script src="assets/js/countdown.js"></script> -->
 </body>
 
 </html>

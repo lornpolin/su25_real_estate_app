@@ -224,7 +224,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
                 select: selectInput,
                 settings: {
                     showSearch: false,
-                    contentLocation: document.querySelector('.ul-projects-search-filters')
+                },
+                cssClasses: {
+                    option: "ul-option",
                 }
             })
         });

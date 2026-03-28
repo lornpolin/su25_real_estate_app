@@ -6,7 +6,7 @@
                     <!-- <div class="row ul-bs-row"> -->
                     <!-- <div class="col-4"> -->
                     <div class="ul-footer-about">
-                        <a href="index.html"><img src="assets/img/logo-dark.svg" alt="logo"></a>
+                        <a href="index.html"><img src="{{ asset('assets/img/logo-dark.svg') }}" alt="logo"></a>
                         <p class="ul-footer-about-txt">over 1 million+ homes for sale available on the website, we can match you with a house you will want to call home.</p>
                         <div class="ul-footer-socials">
                             <a href="#"><i class="flaticon-facebook"></i></a>
@@ -88,13 +88,14 @@
 
         <!-- footer bottom -->
         <div class="ul-footer-bottom">
-            <p class="copyright-txt">&copy;2024 Realestics. All rights reserved</p>
+            <p class="copyright-txt">&copy;2026 Realestics. All rights reserved</p>
         </div>
 
         <!-- vector -->
         <div class="ul-footer-vectors">
-            <img src="assets/img/footer-vector-img-1.png" alt="Footer Image" class="ul-footer-vector-1">
-            <img src="assets/img/footer-vector-img-2.png" alt="Footer Image" class="ul-footer-vector-2">
+            <img src="{{ asset('assets/img/footer-vector-img-1.png') }}" alt="Footer Image" class="ul-footer-vector-1">
+            <img src="{{ asset('assets/img/footer-vector-img-2.png') }}" alt="Footer Image" class="ul-footer-vector-2">
         </div>
+
     </footer>
     <!-- FOOTER SECTION END -->
