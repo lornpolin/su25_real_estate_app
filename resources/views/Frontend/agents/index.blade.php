@@ -190,11 +190,11 @@
 <main>
     <div class="ul-breadcrumb">
         <div class="wow animate__fadeInUp">
-            <h2 class="ul-breadcrumb-title">Our Team</h2>
+            <h2 class="ul-breadcrumb-title">Our Agents</h2>
             <div class="ul-breadcrumb-nav">
                 <a href="{{ route('home.index') }}">Home</a>
                 <span class="separator"><i class="flaticon-aro-left"></i></span>
-                <span class="current-page">Our Team</span>
+                <span class="current-page">Our Agents</span>
             </div>
         </div>
     </div>
@@ -205,7 +205,10 @@
                 <div class="agent-page-panel">
                     <span class="agent-page-kicker">Meet The Team</span>
                     <h1 class="agent-page-title">Professional Agents Backed By Real Listings</h1>
-                    <p class="agent-page-copy">This page now pulls active agents directly from the backend. Each card reflects the current agent profile data, including avatar, phone, address, experience, and approved property count.</p>
+                    <p class="agent-page-copy">Our professional agents are committed to helping you find the 
+                        perfect property with confidence. With verified listings and up-to-date market knowledge, 
+                        we ensure that every property you explore is genuine and carefully selected. Whether you are buying, 
+                        selling, or renting, our experienced team is here to guide you through every step of the process.</p>
                 </div>
 
                 <div class="agent-page-panel agent-page-metric">

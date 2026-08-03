@@ -25,7 +25,7 @@
                         <select name="inquiry_id" id="inquiry_id" class="form-select" required>
                             <option value="">Select inquiry</option>
                             @foreach($openInquiries as $inquiry)
-                                <option value="{{ $inquiry->id }}">{{ $inquiry->customer_name }} - {{ $inquiry->property->name ?? 'Property' }}</option>
+                                <option value="{{ $inquiry->id }}">{{ $inquiry->customer_name }} - {{ $inquiry->property->title ?? 'Property' }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -61,7 +61,7 @@
                         <tbody>
                             @forelse($viewings as $viewing)
                                 <tr>
-                                    <td>{{ $viewing->property->name ?? 'N/A' }}</td>
+                                    <td>{{ $viewing->property->title ?? 'N/A' }}</td>
                                     <td>{{ $viewing->inquiry->customer_name ?? 'N/A' }}</td>
                                     <td>{{ $viewing->scheduled_at?->format('d M Y h:i A') }}</td>
                                     <td><span class="badge bg-info-subtle text-info">{{ ucfirst($viewing->status) }}</span></td>

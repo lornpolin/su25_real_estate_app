@@ -27,7 +27,7 @@ class AuthController extends Controller
 
                 return back()->withErrors([
                     'email' => 'Customer accounts must sign in from the frontend login page.',
-                ])->onlyInput('email');
+                ])->onlyInput('email'); 
             }
 
             $request->session()->regenerate();

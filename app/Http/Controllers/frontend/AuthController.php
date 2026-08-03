@@ -80,7 +80,16 @@ class AuthController extends Controller
             'address' => ['nullable', 'string', 'max:255'],
             'experience_years' => ['nullable', 'integer', 'min:0', 'max:99'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:5120'],
         ]);
+
+        $avatarPath = null;
+        if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+            $file = $request->file('avatar');
+            $filename = time() . '_' . str_replace(' ', '_', $file->getClientOriginalName());
+            $file->move(public_path('uploads/avatars'), $filename);
+            $avatarPath = 'uploads/avatars/' . $filename;
+        }
 
         User::create([
             'name' => $request->name,
@@ -91,6 +100,7 @@ class AuthController extends Controller
             'status' => 'active',
             'password' => $request->password,
             'role' => 'agent',
+            'avatar' => $avatarPath,
         ]);
 
         return redirect()->route('login')->with('success', 'Agent account created. Sign in to manage your listings.');

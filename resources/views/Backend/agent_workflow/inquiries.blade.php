@@ -35,7 +35,7 @@
                                 <small>{{ $inquiry->customer_email }}</small><br>
                                 <small>{{ $inquiry->customer_phone ?: 'No phone' }}</small>
                             </td>
-                            <td>{{ $inquiry->property->name ?? 'N/A' }}</td>
+                            <td>{{ $inquiry->property->title ?? 'N/A' }}</td>
                             <td>{{ $inquiry->message ?: 'No message provided.' }}</td>
                             <td>{{ $inquiry->agent_reply ?: 'No reply sent yet.' }}</td>
                             <td>

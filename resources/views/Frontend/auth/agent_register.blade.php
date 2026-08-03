@@ -33,7 +33,7 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('agent.register.submit') }}" method="POST">
+                        <form action="{{ route('agent.register.submit') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row g-3">
                                 <div class="col-md-6">
@@ -55,6 +55,10 @@
                                 <div class="col-12">
                                     <label for="address" class="form-label">Address</label>
                                     <input type="text" id="address" name="address" class="form-control" value="{{ old('address') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label for="avatar" class="form-label">Profile Photo</label>
+                                    <input type="file" id="avatar" name="avatar" class="form-control" accept="image/*">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="password" class="form-label">Password</label>

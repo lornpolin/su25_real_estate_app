@@ -22,10 +22,10 @@ class ReportController extends Controller
             'inquiries' => class_exists(Inquiry::class) ? Inquiry::count() : 0,
         ];
 
-        $propertiesByCity = Property::selectRaw('city, COUNT(*) as total')
-            ->whereNotNull('city')
-            ->where('city', '!=', '')
-            ->groupBy('city')
+        $propertiesByCity = Property::selectRaw('location, COUNT(*) as total')
+            ->whereNotNull('location')
+            ->where('location', '!=', '')
+            ->groupBy('location')
             ->orderByDesc('total')
             ->take(5)
             ->get();

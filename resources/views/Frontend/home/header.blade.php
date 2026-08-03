@@ -28,7 +28,7 @@
                                     </ul>
                                 </div>
                             </div> -->
-                            <a href="{{ route('blog.index') }}">Blogs</a>                                             
+                                                                    
                             <a href="{{ route('contact.index') }}">Contact</a>
                         </nav>
                     </div>
@@ -36,24 +36,22 @@
 
                 <!-- actions -->
                 <div class="ul-header-actions">
-                    <button class="ul-header-search-opener"><i class="flaticon-search"></i></button>
-                    
                     @auth
                         @if(Auth::user()->role === 'user')
                             <a href="{{ route('favorites.index') }}" class="add-property-btn d-xxs-none"><i class="flaticon-heart"></i> Favorites</a>
                         @endif
-                        @if(in_array(Auth::user()->role, ['admin', 'super-admin', 'agent']))
-                            <a href="{{ route('dashboard.index') }}" class="add-property-btn d-xxs-none"><i class="flaticon-home"></i> Dashboard</a>
-                        @endif
+    
                         <form action="{{ route('customer.logout') }}" method="POST" style="display: inline;">
                             @csrf
                             <button type="submit" style="background: none; border: 1px solid #ddd; border-radius: 8px; padding: 6px 14px; font-size: 16px; color: #ffffffff; cursor: pointer; transition: 0.3s;">Logout</button>
                         </form>
                     @else
-                     
-                        <a href="{{ route('customer.register') }}" class="add-property-btn d-xxs-none">
-                            <i class="flaticon-user"></i> Register
+                        <a href="{{ route('customer.login') }}" class="add-property-btn d-xxs-none" style="margin-right: 10px;">
+                            <i class="flaticon-user"></i> Login
                         </a>
+                        {{-- <a href="{{ route('customer.register') }}" class="add-property-btn d-xxs-none">
+                            <i class="flaticon-user"></i> Register
+                        </a> --}}
                     @endauth
                    
                 </div>

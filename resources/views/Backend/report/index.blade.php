@@ -19,15 +19,15 @@
 <div class="row">
     <div class="col-xl-6">
         <div class="card">
-            <div class="card-header"><h5 class="card-title mb-0">Top Cities</h5></div>
+            <div class="card-header"><h5 class="card-title mb-0">Top Locations</h5></div>
             <div class="card-body">
                 @forelse($propertiesByCity as $city)
                     <div class="d-flex justify-content-between border-bottom py-2">
-                        <span>{{ $city->city }}</span>
+                        <span>{{ $city->location }}</span>
                         <span class="fw-semibold">{{ $city->total }}</span>
                     </div>
                 @empty
-                    <p class="text-muted mb-0">No city data available.</p>
+                    <p class="text-muted mb-0">No location data available.</p>
                 @endforelse
             </div>
         </div>

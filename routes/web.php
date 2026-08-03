@@ -3,6 +3,9 @@
 use App\Http\Controllers\backend\AgentController as BackendAgentController;
 use App\Http\Controllers\backend\AuthController as BackendAuthController;
 use App\Http\Controllers\backend\AgentWorkflowController as BackendAgentWorkflowController;
+use App\Http\Controllers\ChatController;
+
+Route::middleware('auth')->group(function () {});
 use App\Http\Controllers\backend\CustomerController as BackendCustomerController;
 use App\Http\Controllers\backend\DashboardController;
 use App\Http\Controllers\backend\OrderController as BackendOrderController;
@@ -41,10 +44,7 @@ Route::controller(AgentController::class)->group(function () {
     Route::get('/agents/{agent}', 'show')->name('agent.show');
     Route::post('/agents/{agent}/contact', 'contact')->name('agent.contact');
 });
-#blog
-Route::controller(BlogController::class)->group(function () {
-    Route::get('/blog', 'index')->name('blog.index');
-});
+
 #contact
 Route::controller(ContactController::class)->group(function () {
     Route::get('/contact', 'index')->name('contact.index');
@@ -91,6 +91,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/property/edit/{id}', 'edit')->name('admin.property.edit');
         Route::put('/property/update/{id}', 'update')->name('admin.property.update');
         Route::get('/property/delete/{id}', 'destroy')->name('admin.property.delete');
+        Route::delete('/property/image/{id}', 'deleteImage')->name('admin.property.image.delete');
     });
 
     Route::controller(BackendPropertyController::class)->prefix('admin')->middleware('role:super-admin,admin')->group(function () {
@@ -121,22 +122,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/customers', 'index')->name('admin.customer.index');
         Route::get('/customers/create', 'create')->name('admin.customer.create');
     });
-
-    #orders
-    Route::controller(BackendOrderController::class)->prefix('admin')->middleware('role:super-admin,admin,agent')->group(function () {
-        Route::get('/orders', 'index')->name('admin.order.index');
-    });
-
     Route::controller(BackendAgentWorkflowController::class)->prefix('agent')->middleware('role:agent')->group(function () {
         Route::get('/inquiries', 'inquiries')->name('agent.inquiries.index');
         Route::patch('/inquiries/{inquiry}/status', 'updateInquiryStatus')->name('agent.inquiries.status');
         Route::get('/viewings', 'scheduleViewings')->name('agent.viewings.index');
         Route::post('/viewings', 'storeViewing')->name('agent.viewings.store');
         Route::get('/deals', 'deals')->name('agent.deals.index');
-    });
-
-    #transactions
-    Route::controller(BackendTransactionController::class)->prefix('admin')->middleware('role:super-admin,admin')->group(function () {
-        Route::get('/transactions', 'index')->name('admin.transaction.index');
     });
 });

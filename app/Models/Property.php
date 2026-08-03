@@ -8,9 +8,34 @@ class Property extends Model
 {
     protected $guarded = [];
 
+    protected $casts = [
+        'price' => 'decimal:2',
+        'latitude' => 'decimal:7',
+        'longitude' => 'decimal:7',
+        'bedrooms' => 'integer',
+        'bathrooms' => 'integer',
+    ];
+
     public function agent()
     {
         return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    public function images()
+    {
+        return $this->hasMany(PropertyImage::class)->orderBy('sort_order');
+    }
+
+    /**
+     * Get the cover image (first image or legacy photo column).
+     */
+    public function getCoverImageAttribute()
+    {
+        $firstImage = $this->images->first();
+        if ($firstImage) {
+            return $firstImage->image_path;
+        }
+        return $this->photo;
     }
 
     public function inquiries()

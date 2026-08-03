@@ -19,9 +19,8 @@ class PropertyController extends Controller
 
         if ($request->filled('location')) {
             $query->where(function($q) use ($request) {
-                $q->where('city', 'like', '%' . $request->location . '%')
-                  ->orWhere('address', 'like', '%' . $request->location . '%')
-                  ->orWhere('name', 'like', '%' . $request->location . '%');
+                $q->where('location', 'like', '%' . $request->location . '%')
+                  ->orWhere('title', 'like', '%' . $request->location . '%');
             });
         }
 
@@ -30,19 +29,19 @@ class PropertyController extends Controller
         }
 
         if ($request->filled('beds')) {
-            $query->where('beds', '>=', $request->beds);
+            $query->where('bedrooms', '>=', $request->beds);
         }
 
         if ($request->filled('sqft')) {
-            $query->whereRaw('CAST(REPLACE(sqft, ",", "") AS UNSIGNED) >= ?', [$request->sqft]);
+            $query->where('area', '>=', $request->sqft);
         }
 
         if ($request->filled('min_price')) {
-             $query->whereRaw('CAST(REPLACE(REPLACE(price, "$", ""), ",", "") AS UNSIGNED) >= ?', [$request->min_price]);
+             $query->where('price', '>=', $request->min_price);
         }
         
         if ($request->filled('max_price')) {
-             $query->whereRaw('CAST(REPLACE(REPLACE(price, "$", ""), ",", "") AS UNSIGNED) <= ?', [$request->max_price]);
+             $query->where('price', '<=', $request->max_price);
         }
 
         if ($request->filled('price')) {
@@ -51,8 +50,8 @@ class PropertyController extends Controller
             if(count($prices) == 2) {
                 $min = $prices[0];
                 $max = $prices[1];
-                $query->whereRaw('CAST(REPLACE(REPLACE(price, "$", ""), ",", "") AS UNSIGNED) >= ?', [$min]);
-                $query->whereRaw('CAST(REPLACE(REPLACE(price, "$", ""), ",", "") AS UNSIGNED) <= ?', [$max]);
+                $query->where('price', '>=', $min);
+                $query->where('price', '<=', $max);
             }
         }
 
@@ -63,6 +62,7 @@ class PropertyController extends Controller
 
     public function detail(Property $property)
     {
+        $property->load(['agent', 'images']);
         abort_unless($property->status === 'approved', 404);
 
         $isFavorited = auth()->check() && auth()->user()->role === 'user'
@@ -70,11 +70,11 @@ class PropertyController extends Controller
             : false;
 
         $similarProperties = Property::with('agent')
-            ->where('status', 'approved')
+            ->where('status', 'approved')   
             ->where('id', '!=', $property->id)
-            ->where(function ($query) use ($property) {
-                $query->where('city', $property->city)
-                    ->orWhere('category', $property->category);
+            ->where(function ($query) use ($property) { 
+                $query->where('location', 'like', '%' . ($property->location ?? '') . '%')
+                    ->orWhere('type', $property->type);
             })
             ->take(3)
             ->get();
@@ -109,10 +109,10 @@ class PropertyController extends Controller
         try {
             if ($agent && $agent->email) {
                 Mail::raw(
-                    "New inquiry for {$property->name} from {$inquiry->customer_name} ({$inquiry->customer_email}).",
+                    "New inquiry for {$property->title} from {$inquiry->customer_name} ({$inquiry->customer_email}).",
                     function ($message) use ($agent, $property) {
                         $message->to($agent->email)
-                            ->subject("New property inquiry: {$property->name}");
+                            ->subject("New property inquiry: {$property->title}");
                     }
                 );
             } else {

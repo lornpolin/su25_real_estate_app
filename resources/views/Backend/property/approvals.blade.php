@@ -30,8 +30,8 @@
                     @forelse($properties as $property)
                         <tr>
                             <td>
-                                <div class="fw-semibold">{{ $property->name }}</div>
-                                <small class="text-muted">{{ $property->city ?: $property->address }}</small>
+                                <div class="fw-semibold">{{ $property->title }}</div>
+                                <small class="text-muted">{{ $property->location ?: 'N/A' }}</small>
                             </td>
                             <td>{{ optional($property->agent)->name ?: 'Unassigned' }}</td>
                             <td>{{ $property->created_at?->format('d M Y h:i A') }}</td>

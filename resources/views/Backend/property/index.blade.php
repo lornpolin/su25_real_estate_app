@@ -46,7 +46,7 @@
                     <tr>
                         <th>Property</th>
                         <th>Agent</th>
-                        <th>Category</th>
+                        <th>Type</th>
                         <th>Price</th>
                         <th>Status</th>
                         <th>Actions</th>
@@ -56,12 +56,12 @@
                     @forelse($properties as $property)
                         <tr>
                             <td>
-                                <div class="fw-semibold">{{ $property->name }}</div>
-                                <small class="text-muted">{{ $property->city ?: $property->address }}</small>
+                                <div class="fw-semibold">{{ $property->title }}</div>
+                                <small class="text-muted">{{ $property->location ?: 'N/A' }}</small>
                             </td>
                             <td>{{ optional($property->agent)->name ?: 'Unassigned' }}</td>
-                            <td>{{ $property->category ?: 'N/A' }}</td>
-                            <td>{{ $property->price ?: 'N/A' }}</td>
+                            <td>{{ $property->type ?: 'N/A' }}</td>
+                            <td>${{ number_format($property->price, 2) }}</td>
                             <td><span class="badge bg-info-subtle text-info">{{ ucfirst($property->status) }}</span></td>
                             <td>
                                 <div class="d-flex gap-2">

@@ -109,7 +109,7 @@
                     @forelse($pendingListings as $listing)
                         <div class="d-flex justify-content-between align-items-center border-bottom py-2">
                             <div>
-                                <div class="fw-semibold">{{ $listing->name }}</div>
+                                <div class="fw-semibold">{{ $listing->title }}</div>
                                 <small class="text-muted">{{ optional($listing->agent)->name ?: 'Unassigned Agent' }}</small>
                             </div>
                             <span class="badge bg-warning-subtle text-warning">{{ ucfirst($listing->status) }}</span>
@@ -152,7 +152,7 @@
                     @forelse($recentProperties as $property)
                         <div class="d-flex justify-content-between align-items-center border-bottom py-2">
                             <div>
-                                <div class="fw-semibold">{{ $property->name }}</div>
+                                <div class="fw-semibold">{{ $property->title }}</div>
                                 <small class="text-muted">{{ optional($property->agent)->name ?: 'Unassigned Agent' }}</small>
                             </div>
                             <span class="badge bg-info-subtle text-info">{{ ucfirst($property->status) }}</span>

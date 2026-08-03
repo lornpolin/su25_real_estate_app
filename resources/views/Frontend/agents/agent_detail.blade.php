@@ -354,10 +354,10 @@
                         <div class="agent-property-grid">
                             @forelse($properties as $property)
                                 <article class="agent-property-card">
-                                    <img src="{{ asset($property->photo ?: 'assets/img/project-1.jpg') }}" alt="{{ $property->name }}">
+                                    <img src="{{ asset($property->photo ?: 'assets/img/project-1.jpg') }}" alt="{{ $property->title }}">
                                     <div class="agent-property-body">
-                                        <h4>{{ $property->name }}</h4>
-                                        <p>{{ collect([$property->city, $property->country])->filter()->implode(', ') }}</p>
+                                        <h4>{{ $property->title }}</h4>
+                                        <p>{{ $property->location ?: 'N/A' }}</p>
                                         <a href="{{ route('properties.detail', $property) }}" class="ul-btn">View Property</a>
                                     </div>
                                 </article>
@@ -399,7 +399,7 @@
                                     <select name="property_id" required>
                                         <option value="">Select a property</option>
                                         @foreach($properties as $property)
-                                            <option value="{{ $property->id }}" @selected(old('property_id') == $property->id)>{{ $property->name }}</option>
+                                            <option value="{{ $property->id }}" @selected(old('property_id') == $property->id)>{{ $property->title }}</option>
                                         @endforeach
                                     </select>
                                 </div>

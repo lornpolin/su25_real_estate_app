@@ -1461,22 +1461,22 @@
                                     <div class="col">
                                         <div class="ul-project">
                                             <div class="ul-project-img">
-                                                <img src="{{ asset($property->photo ?: 'assets/img/project-1.jpg') }}" alt="{{ $property->name }}">
+                                                <img src="{{ asset($property->photo ?: 'assets/img/project-1.jpg') }}" alt="{{ $property->title }}">
                                             </div>
                                             <div class="ul-project-txt">
-                                                <span class="ul-project-tag">{{ $property->category ?: ($property->type ?: 'Property') }}</span>
+                                                <span class="ul-project-tag">{{ ucfirst($property->type ?: 'Property') }}</span>
                                                 <div class="top">
                                                     <div class="left">
                                                         <span class="ul-project-price">
                                                             <span class="number">{{ $property->price ?: '$0' }}</span>{{ $tab['priceSuffix'] }}
                                                         </span>
-                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-title">{{ $property->name }}</a>
+                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-title">{{ $property->title }}</a>
                                                         <p class="ul-project-location">
-                                                            {{ trim(($property->address ? $property->address . ', ' : '') . ($property->city ?: 'Location not provided')) }}
+                                                            {{ $property->location ?: 'Location not provided' }}
                                                         </p>
                                                     </div>
                                                     <div class="right">
-                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-add-to-favorites-btn" aria-label="View {{ $property->name }}">
+                                                        <a href="{{ route('properties.detail', $property) }}" class="ul-project-add-to-favorites-btn" aria-label="View {{ $property->title }}">
                                                             <i class="flaticon-house-2"></i>
                                                         </a>
                                                     </div>
@@ -1485,15 +1485,15 @@
                                                 <div class="ul-project-infos ul-featured-property-infos">
                                                     <div class="ul-project-info ul-featured-property-info">
                                                         <span class="icon"><i class="flaticon-bed-color"></i></span>
-                                                        <span class="text">{{ $property->beds ?: 0 }} Beds</span>
+                                                        <span class="text">{{ $property->bedrooms ?: 0 }} Beds</span>
                                                     </div>
                                                     <div class="ul-project-info ul-featured-property-info">
                                                         <span class="icon"><i class="flaticon-bath"></i></span>
-                                                        <span class="text">{{ $property->baths ?: 0 }} Baths</span>
+                                                        <span class="text">{{ $property->bathrooms ?: 0 }} Baths</span>
                                                     </div>
                                                     <div class="ul-project-info ul-featured-property-info">
                                                         <span class="icon"><i class="flaticon-scale"></i></span>
-                                                        <span class="text">{{ $property->sqft ?: 0 }} m²</span>
+                                                        <span class="text">{{ $property->area ?: 0 }} m²</span>
                                                     </div>
                                                 </div>
                                             </div>

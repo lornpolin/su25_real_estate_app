@@ -29,7 +29,7 @@
                 <tbody>
                     @forelse($inquiries as $inquiry)
                         <tr>
-                            <td>{{ $inquiry->property->name ?? 'N/A' }}</td>
+                            <td>{{ $inquiry->property->title ?? 'N/A' }}</td>
                             <td>{{ $inquiry->customer_name }}<br><small>{{ $inquiry->customer_email }}</small></td>
                             <td><span class="badge bg-secondary-subtle text-secondary">{{ ucfirst($inquiry->status) }}</span></td>
                             <td>{{ $inquiry->viewings->count() }}</td>

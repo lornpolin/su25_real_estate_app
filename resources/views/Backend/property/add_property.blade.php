@@ -10,26 +10,41 @@
                          <div>
                               <form action="{{ route('admin.property.store') }}" method="POST" enctype="multipart/form-data">
                                    @csrf
+
+                              @if($errors->any())
+                                   <div class="alert alert-danger">
+                                        <ul class="mb-0">
+                                             @foreach($errors->all() as $e)
+                                                  <li>{{ $e }}</li>
+                                             @endforeach
+                                        </ul>
+                                   </div>
+                              @endif
+
+                              {{-- IMAGE UPLOAD SECTION --}}
                               <div class="card">
-                                   <div class="card-header">
-                                        <h4 class="card-title">Add Property Photo</h4>
+                                   <div class="card-header d-flex align-items-center justify-content-between">
+                                        <h4 class="card-title mb-0">Property Photos</h4>
+                                        <small class="text-muted">Upload up to 5 images (max 5MB each)</small>
                                    </div>
                                    <div class="card-body">
-                                          <div class="mb-3">
-                                               <label for="property-photo" class="form-label">Upload Photo</label>
-                                               <input type="file" name="photo" id="property-photo" class="form-control @error('photo') is-invalid @enderror">
-                                               @error('photo')
-                                                    <div class="invalid-feedback d-block">{{ $message }}</div>
-                                               @enderror
-                                          </div>
-                                          <div class="dropzone bg-light-subtle py-2 d-none" id="myAwesomeDropzone">
-                                               <div class="dz-message needsclick">
-                                                    <i class="ri-upload-cloud-2-line fs-24 text-primary"></i>
-                                                    <h5 class="">Drop your images here</h5>
-                                               </div>
-                                          </div>
+                                        <div class="mb-3">
+                                             <label for="property-images" class="form-label">Upload Photos</label>
+                                             <input type="file" name="images[]" id="property-images" multiple accept=".jpg,.jpeg,.png"
+                                                  class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                                             @error('images')
+                                                  <div class="invalid-feedback d-block">{{ $message }}</div>
+                                             @enderror
+                                             @error('images.*')
+                                                  <div class="invalid-feedback d-block">{{ $message }}</div>
+                                             @enderror
+                                        </div>
+                                        <div id="image-preview" class="d-flex gap-2" style="overflow-x:auto; padding-bottom:8px;"></div>
                                    </div>
                               </div>
+
+
+                              {{-- PROPERTY INFORMATION --}}
                               <div class="card">
                                    <div class="card-header">
                                         <h4 class="card-title">Property Information</h4>
@@ -37,128 +52,228 @@
                                    <div class="card-body">
                                         <div class="row">
                                              <div class="col-lg-6">
-                                                       <div class="mb-3">
-                                                            <label for="property-name" class="form-label">Property Name</label>
-                                                            <input type="text" id="property-name" name="name" class="form-control @error('name') is-invalid @enderror" placeholder="Name" value="{{ old('name') }}">
-                                                            @error('name')
-                                                                 <div class="invalid-feedback">{{ $message }}</div>
-                                                            @enderror
-                                                       </div>
+                                                  <div class="mb-3">
+                                                       <label for="property-title" class="form-label">Property Title</label>
+                                                       <input type="text" id="property-title" name="title" class="form-control @error('title') is-invalid @enderror" placeholder="Enter property title" value="{{ old('title') }}">
+                                                       @error('title')
+                                                            <div class="invalid-feedback">{{ $message }}</div>
+                                                       @enderror
+                                                  </div>
                                              </div>
                                              <div class="col-lg-6">
-                                                       <label for="property-categories" class="form-label">Property Categories</label>
-                                                       <select class="form-control @error('category') is-invalid @enderror" id="property-categories" name="category" data-choices data-choices-groups data-placeholder="Select Categories">
-                                                            <option value="">Select Category</option>
-                                                            <option value="Villas" {{ old('category') == 'Villas' ? 'selected' : '' }}>Villas</option>
-                                                            <option value="Residences" {{ old('category') == 'Residences' ? 'selected' : '' }}>Residences</option>
-                                                            <option value="Bungalow" {{ old('category') == 'Bungalow' ? 'selected' : '' }}>Bungalow</option>
-                                                            <option value="Apartment" {{ old('category') == 'Apartment' ? 'selected' : '' }}>Apartment</option>
-                                                            <option value="Penthouse" {{ old('category') == 'Penthouse' ? 'selected' : '' }}>Penthouse</option>
-                                                       </select>
-                                                       @error('category')
-                                                            <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                       @enderror
+                                                  <label for="property-type" class="form-label">Property Type</label>
+                                                  <select class="form-control @error('type') is-invalid @enderror" id="property-type" name="type" data-choices data-choices-groups data-placeholder="Select Type">
+                                                       <option value="">Select Type</option>
+                                                       <option value="Sale" {{ old('type') == 'Sale' ? 'selected' : '' }}>For Sale (Buy)</option>
+                                                       <option value="Rent" {{ old('type') == 'Rent' ? 'selected' : '' }}>For Rent</option>
+                                                       <option value="Land" {{ old('type') == 'Land' ? 'selected' : '' }}>Land</option>
+                                                       <option value="Condo" {{ old('type') == 'Condo' ? 'selected' : '' }}>Condo</option>
+                                                       <option value="Apartment" {{ old('type') == 'Apartment' ? 'selected' : '' }}>Apartment</option>
+                                                  </select>
+                                                  @error('type')
+                                                       <div class="invalid-feedback d-block">{{ $message }}</div>
+                                                  @enderror
                                              </div>
-                                             <div class="col-lg-4">
-                                                       <label for="property-price" class="form-label">Price</label>
-                                                       <div class="input-group mb-3">
-                                                            <span class="input-group-text fs-20 px-2 py-0"><i class="ri-money-dollar-circle-line"></i></span>
-                                                            <input type="number" id="property-price" name="price" class="form-control @error('price') is-invalid @enderror" placeholder="000" value="{{ old('price') }}">
-                                                            @error('price')
-                                                                 <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                            @enderror
-                                                       </div>
-                                             </div>
-                                             <div class="col-lg-4">
-                                                       <label for="property-for" class="form-label">Property For</label>
-                                                       <select class="form-control" id="property-for" name="type" data-choices data-choices-groups data-placeholder="Select Type">
-                                                            <option value="Sale" {{ old('type') == 'Sale' ? 'selected' : '' }}>Sale</option>
-                                                            <option value="Rent" {{ old('type') == 'Rent' ? 'selected' : '' }}>Rent</option>
-                                                            <option value="Other" {{ old('type') == 'Other' ? 'selected' : '' }}>Other</option>                                                            
-                                                       </select>
-                                             </div>
-                                             <div class="col-lg-4">
-                                                       <label for="property-bedroom" class="form-label">Bedroom</label>
-                                                       <div class="input-group mb-3">
-                                                            <span class="input-group-text fs-20"><iconify-icon icon="solar:bed-broken" class="align-middle"></iconify-icon></span>
-                                                            <input type="number" id="property-bedroom" name="beds" class="form-control" placeholder="" value="{{ old('beds') }}">
-                                                       </div>
-                                             </div>
-                                             <div class="col-lg-4">
-                                                       <label for="property-bathroom" class="form-label">Bathroom</label>
-                                                       <div class="input-group mb-3">
-                                                            <span class="input-group-text fs-20"><iconify-icon icon="solar:bath-broken" class="align-middle"></iconify-icon></span>
-                                                            <input type="number" id="property-bathroom" name="baths" class="form-control" placeholder="" value="{{ old('baths') }}">
-                                                       </div>
-                                             </div>
-                                             <div class="col-lg-4">
-                                                       <label for="property-square-foot" class="form-label">Square Foot</label>
-                                                       <div class="input-group mb-3">
-                                                            <span class="input-group-text fs-20"><iconify-icon icon="solar:scale-broken" class="align-middle"></iconify-icon></span>
-                                                            <input type="number" id="property-square-foot" name="sqft" class="form-control" placeholder="" value="{{ old('sqft') }}">
-                                                       </div>
-                                             </div>
-                                          
-                                             <div class="col-lg-4">
-                                                       <label for="property-floor" class="form-label">Floor</label>
-                                                       <div class="input-group mb-3">
-                                                            <span class="input-group-text fs-20"><iconify-icon icon="solar:double-alt-arrow-up-broken" class="align-middle"></iconify-icon></span>
-                                                            <input type="number" id="property-floor" name="floor" class="form-control" placeholder="" value="{{ old('floor') }}">
-                                                       </div>
-                                             </div>
-                                             
+
                                              <div class="col-lg-12">
-                                                       <div class="mb-3">
-                                                            <label for="property-address" class="form-label">Property Address</label>
-                                                            <textarea class="form-control" id="property-address" name="address" rows="3" placeholder="Enter address">{{ old('address') }}</textarea>
-                                                       </div>
+                                                  <div class="mb-3">
+                                                       <label for="property-description" class="form-label">Description</label>
+                                                       <textarea class="form-control @error('description') is-invalid @enderror" id="property-description" name="description" rows="4" placeholder="Enter property description">{{ old('description') }}</textarea>
+                                                       @error('description')
+                                                            <div class="invalid-feedback">{{ $message }}</div>
+                                                       @enderror
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-lg-4">
+                                                  <label for="property-price" class="form-label">Price ($)</label>
+                                                  <div class="input-group mb-3">
+                                                       <span class="input-group-text fs-20 px-2 py-0"><i class="ri-money-dollar-circle-line"></i></span>
+                                                       <input type="number" step="0.01" id="property-price" name="price" class="form-control @error('price') is-invalid @enderror" placeholder="0.00" value="{{ old('price') }}">
+                                                       @error('price') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+                                                  </div>
                                              </div>
                                              <div class="col-lg-4">
-                                                       <div class="mb-3">
-                                                            <label for="property-zipcode" class="form-label">Zip-Code</label>
-                                                            <input type="number" id="property-zipcode" name="zip_code" class="form-control" placeholder="zip-code" value="{{ old('zip_code') }}">
-                                                       </div>
+                                                  <label for="property-bedrooms" class="form-label">Bedrooms</label>
+                                                  <div class="input-group mb-3">
+                                                       <span class="input-group-text fs-20"><iconify-icon icon="solar:bed-broken" class="align-middle"></iconify-icon></span>
+                                                       <input type="number" id="property-bedrooms" name="bedrooms" class="form-control" placeholder="0" value="{{ old('bedrooms') }}">
+                                                  </div>
                                              </div>
                                              <div class="col-lg-4">
-                                                       <label for="choices-city" class="form-label">City</label>
-                                                       <select class="form-control" id="choices-city" name="city" data-choices data-choices-groups data-placeholder="Select City">
-                                                            <option value="">Choose a city</option>
-                                                            <optgroup label="UK">
-                                                                 <option value="London" {{ old('city') == 'London' ? 'selected' : '' }}>London</option>
-                                                                 <option value="Manchester" {{ old('city') == 'Manchester' ? 'selected' : '' }}>Manchester</option>
-                                                                 <option value="Liverpool" {{ old('city') == 'Liverpool' ? 'selected' : '' }}>Liverpool</option>
-                                                            </optgroup>
-                                                            <!-- ... Omitted for brevity, but I should keep them or simplify ... -->
-                                                       </select>
+                                                  <label for="property-bathrooms" class="form-label">Bathrooms</label>
+                                                  <div class="input-group mb-3">
+                                                       <span class="input-group-text fs-20"><iconify-icon icon="solar:bath-broken" class="align-middle"></iconify-icon></span>
+                                                       <input type="number" id="property-bathrooms" name="bathrooms" class="form-control" placeholder="0" value="{{ old('bathrooms') }}">
+                                                  </div>
                                              </div>
                                              <div class="col-lg-4">
-                                                       <label for="choices-country" class="form-label">Country</label>
-                                                       <select class="form-control" id="choices-country" name="country" data-choices data-choices-groups data-placeholder="Select Country">
-                                                            <option value="">Choose a country</option>
-                                                            <option value="United Kingdom" {{ old('country') == 'United Kingdom' ? 'selected' : '' }}>United Kingdom</option>
-                                                            <option value="USA" {{ old('country') == 'USA' ? 'selected' : '' }}>U.S.A</option>
-                                                            <!-- ... -->
-                                                       </select>
+                                                  <label for="property-area" class="form-label">Area (sqft)</label>
+                                                  <div class="input-group mb-3">
+                                                       <span class="input-group-text fs-20"><iconify-icon icon="solar:scale-broken" class="align-middle"></iconify-icon></span>
+                                                       <input type="text" id="property-area" name="area" class="form-control" placeholder="e.g. 1500" value="{{ old('area') }}">
+                                                  </div>
+                                             </div>
+                                              <div class="col-lg-6">
+                                                   <div class="mb-3">
+                                                        <label for="property-location" class="form-label">Location</label>
+                                                        <input type="text" class="form-control" id="property-location" name="location" placeholder="Enter property location/address" value="{{ old('location') }}">
+                                                   </div>
+                                              </div>
+                                              <div class="col-lg-6">
+                                                   <div class="mb-3">
+                                                        <label for="property-video" class="form-label">YouTube Video Link</label>
+                                                        <input type="url" class="form-control @error('video_link') is-invalid @enderror" id="property-video" name="video_link" placeholder="e.g. https://www.youtube.com/watch?v=..." value="{{ old('video_link') }}">
+                                                        @error('video_link')
+                                                             <div class="invalid-feedback">{{ $message }}</div>
+                                                        @enderror
+                                                   </div>
+                                              </div>
+                                             <div class="col-lg-6">
+                                                  <div class="mb-3">
+                                                       <label for="property-latitude" class="form-label">Latitude</label>
+                                                       <input type="number" step="any" id="property-latitude" name="latitude" class="form-control" placeholder="e.g. 11.5564" value="{{ old('latitude', '11.5564') }}">
+                                                  </div>
+                                             </div>
+                                             <div class="col-lg-6">
+                                                  <div class="mb-3">
+                                                       <label for="property-longitude" class="form-label">Longitude</label>
+                                                       <input type="number" step="any" id="property-longitude" name="longitude" class="form-control" placeholder="e.g. 104.9282" value="{{ old('longitude', '104.9282') }}">
+                                                  </div>
+                                             </div>
+                                             <div class="col-lg-12">
+                                                  <label class="form-label">Select Location on Map</label>
+                                                  <div id="location-picker-map" style="height: 350px; border-radius: 8px; z-index: 1;"></div>
+                                                  <small class="text-muted mt-1 d-block">Click anywhere on the map to set the property's Latitude and Longitude.</small>
                                              </div>
                                         </div>
                                    </div>
                               </div>
 
-                                   <div class="mb-3 rounded">
-                                        <div class="row justify-content-end g-2">
-                                             <div class="col-lg-2">
-                                                  <button type="submit" class="btn btn-outline-success w-100">Create Property</button>
-                                             </div>
-                                             <div class="col-lg-2">
-                                                  <a href="{{route('admin.property.index')}}" class="btn btn-danger w-100">Cancel</a>
-                                             </div>
+                              <div class="mb-3 rounded">
+                                   <div class="row justify-content-end g-2">
+                                        <div class="col-lg-2">
+                                             <button type="submit" class="btn btn-outline-success w-100">Create Property</button>
+                                        </div>
+                                        <div class="col-lg-2">
+                                             <a href="{{route('admin.property.index')}}" class="btn btn-danger w-100">Cancel</a>
                                         </div>
                                    </div>
+                              </div>
                               </form>
                          </div>
-                    </div> 
-                </div> <!-- end card-body-->
-            </div> <!-- end card-->
-        </div> <!-- end col -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+@endsection
+
+@section('scripts')
+<script>
+(function() {
+    var input = document.getElementById('property-images');
+    var preview = document.getElementById('image-preview');
+    var selectedFiles = [];
+
+    input.addEventListener('change', function() {
+        var newFiles = Array.from(this.files);
+
+        if (selectedFiles.length + newFiles.length > 5) {
+            alert('Maximum 5 images allowed.');
+            this.value = '';
+            return;
+        }
+
+        newFiles.forEach(function(f) { selectedFiles.push(f); });
+        rebuildPreview();
+        syncInput();
+    });
+
+    function rebuildPreview() {
+        preview.innerHTML = '';
+        selectedFiles.forEach(function(file, idx) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var div = document.createElement('div');
+                div.style.cssText = 'position:relative; width:120px; height:120px; border-radius:8px; overflow:hidden; border:2px solid #e2e8f0; flex-shrink:0;';
+
+                var img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+                div.appendChild(img);
+
+                // Cover badge on first
+                if (idx === 0) {
+                    var badge = document.createElement('span');
+                    badge.textContent = 'Cover';
+                    badge.style.cssText = 'position:absolute;top:4px;left:4px;background:#22c55e;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;';
+                    div.appendChild(badge);
+                }
+
+                // Remove button
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerHTML = '&times;';
+                btn.style.cssText = 'position:absolute;top:4px;right:4px;width:24px;height:24px;background:#ef4444;color:#fff;border:none;border-radius:50%;font-size:16px;line-height:24px;text-align:center;cursor:pointer;padding:0;';
+                btn.setAttribute('data-idx', idx);
+                btn.addEventListener('click', function() {
+                    selectedFiles.splice(parseInt(this.getAttribute('data-idx')), 1);
+                    rebuildPreview();
+                    syncInput();
+                });
+                div.appendChild(btn);
+
+                preview.appendChild(div);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function syncInput() {
+        var dt = new DataTransfer();
+        selectedFiles.forEach(function(f) { dt.items.add(f); });
+        input.files = dt.files;
+    }
+})();
+
+// Leaflet Map Picker
+document.addEventListener("DOMContentLoaded", function() {
+    var latInput = document.getElementById('property-latitude');
+    var lngInput = document.getElementById('property-longitude');
+    
+    // Default coords (e.g. Phnom Penh)
+    var defaultLat = latInput.value ? parseFloat(latInput.value) : 11.5564;
+    var defaultLng = lngInput.value ? parseFloat(lngInput.value) : 104.9282;
+
+    var map = L.map('location-picker-map').setView([defaultLat, defaultLng], 13);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker = L.marker([defaultLat, defaultLng], {
+        draggable: true
+    }).addTo(map);
+
+    function updateInputs(lat, lng) {
+        latInput.value = lat.toFixed(6);
+        lngInput.value = lng.toFixed(6);
+    }
+
+    // Update inputs on marker drag
+    marker.on('dragend', function(e) {
+        var pos = marker.getLatLng();
+        updateInputs(pos.lat, pos.lng);
+    });
+
+    // Move marker and update inputs on map click
+    map.on('click', function(e) {
+        marker.setLatLng(e.latlng);
+        updateInputs(e.latlng.lat, e.latlng.lng);
+    });
+});
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 @endsection
